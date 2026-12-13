@@ -15,7 +15,8 @@ INTENTIONS = _load("intention_crystals")
 STONES = _load("crystal_details")
 SIGNS = _load("zodiac_crystals")
 NUMBERS = _load("numerology_crystals")
-PAIRS = {key: row["crystals"] for key, row in _load("personality_mapping").items()}
+READINGS = _load("personality_mapping")
+PAIRS = {key: row["crystals"] for key, row in READINGS.items()}
 THEMES = {
     1: "independence", 2: "partnership", 3: "creativity", 4: "structure",
     5: "freedom", 6: "care", 7: "reflection", 8: "ambition", 9: "generosity",
@@ -43,13 +44,15 @@ def birth_profile(birth):
     return {
         "sign": sign, "root": root, "destiny": destiny,
         "day_path": day_path, "full_path": full_path,
-        "themes": list(dict.fromkeys([THEMES[root], THEMES[destiny]])),
+        "root_theme": THEMES[root], "destiny_theme": THEMES[destiny],
+        "personality": READINGS[f"{root},{destiny}"]["personality"],
         "groups": groups,
     }
 
 
 def recommend(intention, birth=None, focus=""):
-    choices = INTENTIONS[intention]["choices"]
+    guide = INTENTIONS[intention]
+    choices = guide["choices"]
     profile = birth_profile(birth) if birth else None
     sources = {}
     if profile:
@@ -60,15 +63,35 @@ def recommend(intention, birth=None, focus=""):
     def match(stone):
         return {"name": stone, "reasons": sources.get(stone, []), **STONES[stone]}
 
-    # An explicit preference always wins. Stable sorting keeps the editorial tie order.
-    ranked = sorted(choices, key=lambda s: (s != focus, -len(sources.get(s, []))))
+    # Rank by distinct lists. Use the goal-specific theme only to break ties,
+    # never to manufacture an extra hit or overrule a stated preference.
+    theme_pick = guide["by_destiny"][str(profile["destiny"])] if profile else None
+    ranked = sorted(choices, key=lambda s: (
+        s != focus, -len(sources.get(s, [])), s != theme_pick,
+    ))
+    primary = ranked[0]
+    tied = [s for s in choices if len(sources.get(s, [])) == len(sources.get(primary, []))]
+    if focus:
+        basis = "focus"
+    elif not profile:
+        basis = "intention"
+    elif len(tied) == 1:
+        basis = "overlap"
+    elif primary == theme_pick:
+        basis = "theme"
+    else:
+        basis = "order"
     others = [s for s in sources if s not in choices]
     companion = max(others, key=lambda s: len(sources[s]), default=None)
     return {
-        "intention": INTENTIONS[intention]["label"],
+        "intention": guide["label"],
+        "basis": basis,
+        "context": guide["context"][primary],
+        "question": guide["questions"][str(profile["root"])] if profile else None,
+        "tied": tied if basis in ("order", "theme") else [],
         "focus": choices.get(focus),
         "profile": profile,
-        "primary": match(ranked[0]),
+        "primary": match(primary),
         "alternatives": [match(s) for s in ranked[1:]],
         "companion": match(companion) if companion else None,
     }

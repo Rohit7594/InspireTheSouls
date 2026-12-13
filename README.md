@@ -17,11 +17,13 @@ Open [the local Finder](http://127.0.0.1:8193/). For deployment use the Gunicorn
 ## How the reading is made
 
 1. The selected intention limits the shortlist to three stones in data/intention_crystals.json. The key Health appears as Calm, and Wealth appears as Abundance to preserve existing form submissions.
-2. Choosing a specific focus puts the corresponding stone first. Leaving the focus open lets the birth reading determine the order, with the editorial order as a tiebreaker.
+2. Choosing a specific focus puts the corresponding stone first. Leaving the focus open lets the birth reading determine the order. With no birth date, the guide uses its editorial order and omits the personality reading.
 3. A birthday adds a fixed Western sun-sign lookup, the reduced day of the month (root), the reduced sum of the date digits (destiny), and a combined root/destiny lookup. The calendar is approximate near sign changes.
-4. Reduction keeps 11, 22 and 33 at any step. The standalone associations for these numbers come from the matching double-number rows in the original personality mapping. Only crystal lists are read from that file.
-5. Each distinct birth list contributes one point per included stone. Identical lists are merged. The highest-ranked stone outside the shortlist is shown separately, with profile lookup order breaking ties.
+4. Reduction keeps 11, 22 and 33 at any step. The standalone associations for these numbers come from the matching double-number rows in the original personality mapping. The same file supplies the personality text for each ordered pair. A calendar day can produce 1 through 9, 11 or 22 as a root. Destiny can also be 33. This gives 132 reachable pairings out of 144 entries.
+5. Each distinct birth list contributes one point per included stone. Identical lists are merged. For equal counts, including zero, the by_destiny table favours the stone associated with the destiny theme for that intention. Any remaining ties follow the original order. The highest-ranked stone outside the shortlist is shown separately, with profile lookup order breaking ties.
 6. First names only affect the greeting. Shop inventory has no effect on ranking. To link a bracelet, set the relative product path on its stone in data/crystal_details.json. Restart the app after editing the data.
+
+The personality text depends only on the ordered root and destiny numbers. The reflection question combines the root number with the chosen intention. These texts and the theme associations are editorial interpretations for reflection. Tests check calendar arithmetic, data coverage and ranking consistency. They cannot establish psychological accuracy.
 
 ## Privacy and testing
 

@@ -40,7 +40,7 @@
       <div id="focus-field" hidden>
         <label for="focus">What feels closest? <small>Optional</small></label>
         <select disabled name="focus" id="focus" {{ invalid('focus') }}>
-          <option value="">Keep it open</option>
+          <option value="">Let the guide choose</option>
           {% for key, item in intentions.items() %}
             {% for stone, phrase in item.choices.items() %}
               <option data-for="{{ key }}" value="{{ stone }}"
@@ -58,11 +58,11 @@
         </div>
         <div>
           <label for="dob">Date of birth <small>Optional</small></label>
-          <input id="dob" name="dob" type="date" value="{{ values.dob }}" min="1900-01-01" max="{{ today }}" {{ invalid('dob') }}>
+          <input id="dob" name="dob" aria-describedby="birth-hint{% if errors.dob %} dob-error{% endif %}" type="date" value="{{ values.dob }}" min="1900-01-01" max="{{ today }}" {% if errors.dob %}aria-invalid="true"{% endif %}>
           {{ error('dob') }}
         </div>
       </div>
-      <p class="hint">Add your birthday to include zodiac and numerology.</p>
+      <p id="birth-hint" class="hint">Add your birthday for a numerology personality reading and your sun sign.</p>
       <button class="cta" type="submit">Find my crystal {{ arrow() }}</button>
       <p class="privacy">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
@@ -71,9 +71,9 @@
       <details class="method">
         <summary>How we choose your crystal</summary>
         <p>Your intention gives us three stones to consider. A more specific answer picks the one that fits that moment. Your name only personalises the greeting.</p>
-        <p>With a birth date, we look for stones that also appear in your zodiac and number lists. More overlaps rank higher. Ties follow our original order. Whether we sell a bracelet has no effect on your match.</p>
+        <p>With a birth date, we look for stones that also appear in your zodiac and number lists. More overlaps rank higher. If stones tie, we look at your destiny theme first, then use the order in our guide. Whether we sell a bracelet has no effect on your match.</p>
         <p>To let you return from the shop, your browser keeps your answers, including any name and birthday you enter, in an encrypted cookie for one hour. We don’t add them to a customer profile.</p>
-        <p>These associations are symbolic. Use the reading for personal reflection. It can’t predict health, relationships or financial outcomes.</p>
+        <p>The personality reading is a symbolic interpretation of your numbers. Use what feels familiar and leave the rest.</p>
       </details>
     </form>
   </section>

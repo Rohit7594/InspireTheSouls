@@ -5,6 +5,39 @@
       "Rose Quartz": "Being kinder to myself",
       "Rhodonite": "Making up after a disagreement",
       "Pink Tourmaline": "Letting someone get close"
+    },
+    "by_destiny": {
+      "1": "Rose Quartz",
+      "6": "Rose Quartz",
+      "8": "Rose Quartz",
+      "33": "Rose Quartz",
+      "2": "Rhodonite",
+      "4": "Rhodonite",
+      "9": "Rhodonite",
+      "22": "Rhodonite",
+      "3": "Pink Tourmaline",
+      "5": "Pink Tourmaline",
+      "7": "Pink Tourmaline",
+      "11": "Pink Tourmaline"
+    },
+    "context": {
+      "Rose Quartz": "When you’re used to showing up for others, a little of that kindness can go a long way at home.",
+      "Rhodonite": "A small repair after a disagreement can mean as much as getting the apology right.",
+      "Pink Tourmaline": "Letting someone see how much a moment meant to you is one way to invite them closer."
+    },
+    "questions": {
+      "1": "Who would you trust to make the next plan for the two of you?",
+      "2": "What do you wish someone would notice about you without being asked?",
+      "3": "What would you put in a voice note if you knew you couldn’t re-record it?",
+      "4": "Which small promise makes you feel most loved when someone keeps it?",
+      "5": "What would give you a little more room to be yourself in a close relationship?",
+      "6": "When did you last accept help without immediately offering something in return?",
+      "7": "What would you like someone to understand about the times you go quiet?",
+      "8": "Which relationship would you like to give an evening with no agenda?",
+      "9": "Where could you offer yourself the same second chance you’d give a friend?",
+      "11": "What might change if you asked someone how they felt before trying to cheer them up?",
+      "22": "What small tradition would you enjoy building with someone over the next year?",
+      "33": "Who makes you feel welcome even when you have nothing to offer?"
     }
   },
   "Health": {
@@ -13,6 +46,39 @@
       "Amethyst": "Slowing down after a busy day",
       "Clear Quartz": "Making space to think",
       "Selenite": "Creating a quiet morning ritual"
+    },
+    "by_destiny": {
+      "2": "Amethyst",
+      "6": "Amethyst",
+      "9": "Amethyst",
+      "11": "Amethyst",
+      "33": "Amethyst",
+      "1": "Clear Quartz",
+      "3": "Clear Quartz",
+      "7": "Clear Quartz",
+      "8": "Clear Quartz",
+      "4": "Selenite",
+      "5": "Selenite",
+      "22": "Selenite"
+    },
+    "context": {
+      "Amethyst": "A quiet evening can begin with a small decision about what to leave until tomorrow.",
+      "Clear Quartz": "Sometimes it’s easier to think once you’ve given one idea your full attention.",
+      "Selenite": "A familiar morning ritual gives you a few minutes that belong to you before the day gets busy."
+    },
+    "questions": {
+      "1": "Which decision can someone else make today?",
+      "2": "What are you still carrying from a conversation that ended hours ago?",
+      "3": "Which idea could stay in your notebook until the weekend?",
+      "4": "What part of your evening routine feels like another job?",
+      "5": "Where could an unplanned half hour fit into your day?",
+      "6": "What could you leave undone tonight and still feel you’ve cared for the people around you?",
+      "7": "Which question could you let yourself sleep on?",
+      "8": "What would a satisfying evening look like if you didn’t have to achieve anything?",
+      "9": "Which request could you answer tomorrow instead of tonight?",
+      "11": "What was your mood before you walked into the room?",
+      "22": "Which part of a long project can wait until the next working day?",
+      "33": "Where do you go when you’d like someone else to do the talking?"
     }
   },
   "Wealth": {
@@ -21,6 +87,39 @@
       "Citrine": "Celebrating what I’ve earned",
       "Pyrite": "Asking for what my work is worth",
       "Green Aventurine": "Taking a new opportunity"
+    },
+    "by_destiny": {
+      "3": "Citrine",
+      "6": "Citrine",
+      "9": "Citrine",
+      "33": "Citrine",
+      "1": "Pyrite",
+      "7": "Pyrite",
+      "8": "Pyrite",
+      "22": "Pyrite",
+      "2": "Green Aventurine",
+      "4": "Green Aventurine",
+      "5": "Green Aventurine",
+      "11": "Green Aventurine"
+    },
+    "context": {
+      "Citrine": "It’s easy to move straight from finishing one thing to planning the next. Give the first one its moment.",
+      "Pyrite": "Putting a value on your work starts with seeing the part you played in the result.",
+      "Green Aventurine": "A new opportunity can start with one question, even before you’re ready to commit."
+    },
+    "questions": {
+      "1": "What would you like to earn on your own terms?",
+      "2": "Who could help you talk through a price you’re unsure about?",
+      "3": "What have you made lately that you’d feel proud to put your name on?",
+      "4": "Which small improvement in your work deserves a little celebration?",
+      "5": "What would you like your work to give you more freedom to do?",
+      "6": "Which of your own plans deserves a place in the family budget?",
+      "7": "What quiet work went into a result that looked effortless from the outside?",
+      "8": "What would feel like enough for this stage of your life?",
+      "9": "Which contribution do you often give away without considering its value?",
+      "11": "What opportunity caught your attention before you knew how to describe it?",
+      "22": "Which part of what you’re building will still be useful in a year?",
+      "33": "What has someone learned from you that you once had to pay to learn?"
     }
   },
   "Protection": {
@@ -29,6 +128,39 @@
       "Tiger's Eye": "Speaking up for myself",
       "Obsidian": "Setting clearer boundaries",
       "Smoky Quartz": "Leaving work worries at work"
+    },
+    "by_destiny": {
+      "1": "Tiger's Eye",
+      "3": "Tiger's Eye",
+      "5": "Tiger's Eye",
+      "8": "Tiger's Eye",
+      "2": "Obsidian",
+      "6": "Obsidian",
+      "9": "Obsidian",
+      "33": "Obsidian",
+      "4": "Smoky Quartz",
+      "7": "Smoky Quartz",
+      "11": "Smoky Quartz",
+      "22": "Smoky Quartz"
+    },
+    "context": {
+      "Tiger's Eye": "It takes courage to say what you need while there’s still time to change the plan.",
+      "Obsidian": "A clear limit can make it easier to be generous with the time you do have.",
+      "Smoky Quartz": "A small end-of-day ritual can mark where work stops and your evening begins."
+    },
+    "questions": {
+      "1": "Which decision would you like to make without asking for permission?",
+      "2": "Where have you agreed just to keep things pleasant?",
+      "3": "What could you say in one sentence instead of a long explanation?",
+      "4": "Which boundary would be easier to keep if you put it on your calendar?",
+      "5": "What invitation would you decline to keep an afternoon free?",
+      "6": "Which responsibility did you quietly take over without ever agreeing to it?",
+      "7": "Who understands when you need a little time to answer?",
+      "8": "Which demand on your time gives you the least in return?",
+      "9": "How much help can you offer comfortably this week?",
+      "11": "Which worry belongs to someone else, even though it feels close to you?",
+      "22": "Where would a clearer handover let you switch off?",
+      "33": "When would it be kinder to let someone find their own answer?"
     }
   },
   "Growth": {
@@ -37,6 +169,39 @@
       "Green Aventurine": "Making a fresh start",
       "Carnelian": "Getting a project moving",
       "Peridot": "Letting go of an old habit"
+    },
+    "by_destiny": {
+      "2": "Green Aventurine",
+      "5": "Green Aventurine",
+      "9": "Green Aventurine",
+      "11": "Green Aventurine",
+      "1": "Carnelian",
+      "3": "Carnelian",
+      "8": "Carnelian",
+      "22": "Carnelian",
+      "4": "Peridot",
+      "6": "Peridot",
+      "7": "Peridot",
+      "33": "Peridot"
+    },
+    "context": {
+      "Green Aventurine": "A fresh start can be as simple as giving yourself a chance to be a beginner again.",
+      "Carnelian": "Getting a first attempt out into the world gives you something real to improve.",
+      "Peridot": "A routine that served you well once might be the very thing you’re ready to change."
+    },
+    "questions": {
+      "1": "What would you be willing to start before anyone else joins you?",
+      "2": "Who would you like beside you the next time you try something new?",
+      "3": "Which unfinished idea would you most enjoy showing a friend?",
+      "4": "What routine would you choose today if you were starting from scratch?",
+      "5": "What could you discover by staying with one interest a little longer?",
+      "6": "Which interest would you make time for even if it only benefited you?",
+      "7": "What could you learn in one attempt that another hour of reading won’t tell you?",
+      "8": "What would be worth learning even if nobody saw the result?",
+      "9": "What new experience would you enjoy sharing with someone else?",
+      "11": "Which hunch would you be curious to test on a small scale?",
+      "22": "What is the smallest working version of your big idea?",
+      "33": "How would you encourage a beginner who was exactly where you are now?"
     }
   },
   "Clarity": {
@@ -45,6 +210,39 @@
       "Clear Quartz": "Choosing one priority",
       "Lapis Lazuli": "Finding the words to say it",
       "Fluorite": "Sorting through my options"
+    },
+    "by_destiny": {
+      "1": "Clear Quartz",
+      "4": "Clear Quartz",
+      "8": "Clear Quartz",
+      "22": "Clear Quartz",
+      "2": "Lapis Lazuli",
+      "3": "Lapis Lazuli",
+      "6": "Lapis Lazuli",
+      "33": "Lapis Lazuli",
+      "5": "Fluorite",
+      "7": "Fluorite",
+      "9": "Fluorite",
+      "11": "Fluorite"
+    },
+    "context": {
+      "Clear Quartz": "Deciding what comes first can make it easier to put the rest aside for now.",
+      "Lapis Lazuli": "A sentence you can say out loud may help you understand what you’ve been trying to explain.",
+      "Fluorite": "Looking at the choices side by side can bring the important difference into view."
+    },
+    "questions": {
+      "1": "What would you choose if the final decision were yours alone?",
+      "2": "What was your view before you heard everyone else’s?",
+      "3": "How would you explain the decision to a friend in a voice note?",
+      "4": "Which detail would actually change your decision?",
+      "5": "If you could try just one option for a week, which would you pick?",
+      "6": "What would you want if you knew everyone else was taken care of?",
+      "7": "What is the one question you still need answered?",
+      "8": "How will you know when this choice has worked out well for you?",
+      "9": "Whose perspective is missing from this decision?",
+      "11": "What did you notice first, before you started interpreting it?",
+      "22": "Which choice would make the next six months simpler?",
+      "33": "How would you put this choice into words for someone who looks up to you?"
     }
   }
 }

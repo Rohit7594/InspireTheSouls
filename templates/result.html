@@ -21,84 +21,105 @@
     {{ shop(item) }}
   </details>
 {% endmacro %}
+{% set photos = {'Rose Quartz': 0, 'Amethyst': 1, 'Citrine': 2, "Tiger's Eye": 3, 'Green Aventurine': 4, 'Clear Quartz': 5} %}
 <article id="reading">
   <div class="reveal">
-    <div class="stone-art" aria-hidden="true">
-      <div class="orbit">
-        <svg class="jewel mineral-{{ stone.name|lower|replace(' ', '-')|replace("'", '') }}" viewBox="0 0 160 186">
-          <defs>
-            <linearGradient id="body" x2=".85" y2="1">
-              <stop stop-color="white"/><stop offset=".37" stop-color="currentColor"/>
-              <stop offset="1" stop-color="#230f33"/>
-            </linearGradient>
-          </defs>
-          <path fill="url(#body)" d="M80 3 139 39 153 112 108 173 56 183 7 123 19 48Z"/>
-          <g stroke="#fff" stroke-opacity=".42" stroke-width=".65">
-            <path fill="currentColor" opacity=".65" d="m80 3 14 37 45-1-31 134-52 10L7 123l12-75 75-8"/>
-            <path fill="#fff" opacity=".48" d="m80 3 14 37-75 8 30 22 45-30 45-1Z"/>
-            <path fill="#fff" opacity=".3" d="m7 123 42-53-30-22Zm87-83 15 48 30-49Z"/>
-            <path fill="#210c32" opacity=".32" d="m7 123 57 4-8 56Zm102-35 44 24-45 61Z"/>
-            <path fill="#fff" opacity=".22" d="m49 70 60 18-45 39Zm15 57 44 46-52 10Z"/>
-            <path fill="none" d="m49 70 45-30 15 48-45 39L7 123m57 4 89-15-44-24-1 85"/>
-          </g>
-          <path fill="white" d="m51 40 2 15 13 2-13 2-2 15-2-15-13-2 13-2Z"/>
-        </svg>
+    <div class="stone-art">
+      <div class="orbit" aria-hidden="true">
+        {% if stone.name in photos %}
+          <span class="gem gem-{{ photos[stone.name] }}"></span>
+        {% else %}
+          {% include "gem.html" %}
+        {% endif %}
+      </div>
+      <div class="stone-caption">
+        <p class="eyebrow">Your crystal for {{ result.intention|lower }}</p>
+        <h1>{{ stone.name }}</h1>
+        <p class="meaning">A symbol of {{ stone.meaning }}.</p>
       </div>
     </div>
     <div class="match">
-      <p class="eyebrow">{% if values.name %}{{ values.name }}, your{% else %}Your{% endif %} crystal for {{ result.intention|lower }}</p>
-      <h1>{{ stone.name }}</h1>
-      <p class="meaning">A symbol of {{ stone.meaning }}.</p>
-      {% if result.focus %}
-        <p>You chose “{{ result.focus }}”. That’s what led us to {{ stone.name }}.</p>
-      {% elif not stone.reasons %}
-        <p>{{ stone.name }} is our first pick for {{ result.intention|lower }}{% if profile %}. Your birthday points to other stones, so we’ve kept your intention first{% endif %}.</p>
+      {% if profile %}
+        <section class="personality" aria-labelledby="personality-title">
+          <p class="eyebrow">Numerology</p>
+          <h2 id="personality-title">{% if values.name %}{{ values.name }}’s{% else %}Your{% endif %} personality reading</h2>
+          <dl class="numbers">
+            <div><dt>Root {{ profile.root }}</dt><dd>{{ profile.root_theme|capitalize }}</dd></div>
+            <div><dt>Destiny {{ profile.destiny }}</dt><dd>{{ profile.destiny_theme|capitalize }}</dd></div>
+            <div><dt>Sun sign</dt><dd>{{ profile.sign }}</dd></div>
+          </dl>
+          <p class="portrait-text">{{ profile.personality }}</p>
+          <p class="note">A symbolic reading for personal reflection.</p>
+        </section>
       {% endif %}
-      {% if stone.reasons %}
-        <p>Your birth reading also points to {{ stone.name }} through <strong>{{ stone.reasons|join(', ') }}</strong>.</p>
-      {% endif %}
-      {{ associations(stone) }}
-      <div class="practice"><h2>Something to try</h2><p>{{ stone.practice }}</p></div>
+      <section class="why" aria-labelledby="match-title">
+        <h2 id="match-title">{% if values.name and not profile %}A match for {{ values.name }}{% else %}Why {{ stone.name }}?{% endif %}</h2>
+        {% if result.basis == "focus" %}
+          <p>You chose “{{ result.focus }}”. That’s why we put {{ stone.name }} first.{% if profile and stone.reasons %} It also appears under <strong>{{ stone.reasons|join(', ') }}</strong> in your birth reading.{% endif %}</p>
+        {% elif result.basis == "intention" %}
+          <p>We chose {{ stone.name }} for {{ result.intention|lower }} because we associate it with {{ stone.meaning }}.</p>
+        {% elif result.basis == "overlap" %}
+          {% if stone.reasons|length == 1 %}
+            <p>Of the three stones we associate with {{ result.intention|lower }}, only {{ stone.name }} also appears in your birth reading under <strong>{{ stone.reasons[0] }}</strong>.</p>
+          {% else %}
+            <p>{{ stone.name }} comes up more often than the other stones for {{ result.intention|lower }}. You’ll find it under <strong>{{ stone.reasons|join(', ') }}</strong>.</p>
+          {% endif %}
+        {% elif result.basis == "theme" %}
+          <p>{% if stone.reasons %}{{ 'Two' if result.tied|length == 2 else 'Three' }} stones tied in your birth reading.{% else %}None of our three stones for {{ result.intention|lower }} appeared in your birth reading.{% endif %} Our guide pairs <strong>{{ profile.destiny_theme }}</strong>, your destiny theme, with {{ stone.name }} for this intention.</p>
+        {% else %}
+          <p>Two stones matched your birth lists equally. Your destiny theme points to a different stone, so we used the order in our {{ result.intention|lower }} guide.</p>
+        {% endif %}
+        <p>{{ result.context }}</p>
+      </section>
       {{ shop(stone) }}
-      <a id="edit" href="{{ url_for('index') }}">Change answers</a>
+      <a id="edit" href="{{ url_for('index') }}">{% if profile %}Change answers{% else %}Edit answers or add a birthday{% endif %}</a>
     </div>
   </div>
   <div class="breakdown">
-    {% if profile %}
-      <section>
-        <h2>Your birth reading</h2>
-        <dl>
-          <div><dt>Sun sign</dt><dd>{{ profile.sign }}</dd></div>
-          <div><dt>Root</dt><dd>{{ profile.root }}</dd></div>
-          <div><dt>Destiny</dt><dd>{{ profile.destiny }}</dd></div>
-        </dl>
-        <p>Our guide links your root number with {{ profile.themes[0] }}{% if profile.root != profile.destiny %} and your destiny number with {{ profile.themes[1] }}{% else %}. Your destiny number shares that theme{% endif %}.</p>
-        {% if result.companion %}
-          <p class="companion">A separate pick from your birth reading</p>
-          {{ more(result.companion) }}
-        {% endif %}
+    <section>
+      {% if result.question %}
+        <h2>A question for you</h2>
+        <p class="reflection">{{ result.question }}</p>
+        <p class="question-source">For root {{ profile.root }} · {{ result.intention }}</p>
+      {% else %}
+        <h2>A moment with {{ stone.name }}</h2>
+      {% endif %}
+      <p class="practice">{{ stone.practice }}</p>
+      {{ associations(stone) }}
+      {% if profile %}
         <details>
           <summary>How we read your birthday</summary>
-          <p>We use a fixed Western zodiac calendar. A sign near a changeover can differ from a birth chart that uses your exact time and place.</p>
-          <p>For your root number, we start with the day of the month. For destiny, we add every digit in your full birth date. We keep adding digits until we reach a single digit, 11, 22 or 33.</p>
-          <p><strong>Root</strong> · {{ profile.day_path|join(' → ') }}<br>
-             <strong>Destiny</strong> · {{ profile.full_path|join(' → ') }}</p>
-          <p>Each list below contributes one match per stone. When more than one part of your reading has the same stones, we show them together and count that list once.</p>
+          <p>Your root number describes a first instinct in our guide. We start with the day of the month. Your destiny number suggests a direction for growth. We add every digit of your birth date to find it.</p>
+          <p>We keep adding digits until we get a single digit or a master number (11, 22 or 33).</p>
+          <p><strong>Root</strong> · {{ profile.day_path|join(' → ') }} · {{ profile.root_theme }}<br>
+             <strong>Destiny</strong> · {{ profile.full_path|join(' → ') }} · {{ profile.destiny_theme }}</p>
+          {% if profile.root == profile.destiny %}
+            <p>Your two numbers are the same, so the reading explores how {{ profile.root_theme }} might show up in different parts of your life.</p>
+          {% endif %}
+          <p>We use a fixed Western sun-sign calendar. Near a changeover your sign can differ from a chart that uses your birth time and place.</p>
+        </details>
+        <details>
+          <summary>Which stones match my numbers?</summary>
+          <p>Each list counts once. When two lists contain exactly the same stones, we combine them.</p>
           {% for label, names in profile.groups.items() %}
-            <p><strong>{{ label }}</strong> · {{ names|join(', ') }}</p>
+            <p><strong>{{ label }}</strong><br>{{ names|join(' and ') }}</p>
           {% endfor %}
         </details>
-      </section>
-    {% endif %}
+      {% endif %}
+    </section>
     <section>
       <h2>More stones for {{ result.intention|lower }}</h2>
       {% for item in result.alternatives %}{{ more(item) }}{% endfor %}
+      {% if result.companion %}
+        <p class="companion">From your birth reading</p>
+        {{ more(result.companion) }}
+      {% endif %}
       <details>
         <summary>Why this order?</summary>
-        <p>We start with three stones for {{ result.intention|lower }}. A specific focus takes first place. We then count how many of your birth lists include each stone. When counts are equal, we keep our original order.</p>
-        <p>Product availability never affects the order. The meanings here are symbolic, and they don’t predict outcomes.</p>
+        <p>We start with three stones for {{ result.intention|lower }}. Your specific focus always comes first. A birthday lets us rank stones by the number of distinct birth lists they appear in.</p>
+        <p>When counts are equal, we favour the stone our guide pairs with your destiny theme for this intention. Any remaining ties follow the original order. Shop availability plays no part.</p>
       </details>
-      <a class="restart" href="{{ url_for('index') }}">Start a new reading {{ arrow() }}</a>
     </section>
   </div>
+  <a class="restart" href="{{ url_for('index') }}">Start a new reading {{ arrow() }}</a>
 </article>

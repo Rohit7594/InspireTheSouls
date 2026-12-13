@@ -6,7 +6,7 @@ from itertools import product
 from app import READING_TTL, app
 from utils.helpers import calculate_destiny_number, calculate_root_number, get_zodiac_sign
 from utils.recommendations import (
-    INTENTIONS, NUMBERS, PAIRS, SIGNS, STONES, birth_profile, recommend,
+    INTENTIONS, NUMBERS, PAIRS, READINGS, SIGNS, STONES, birth_profile, recommend,
 )
 
 
@@ -38,12 +38,49 @@ class ReadingTests(unittest.TestCase):
                 self.assertEqual(recommend(key, date(2000, 1, 4), stone)["primary"]["name"], stone)
 
     def test_combined_evidence_and_tie_order(self):
-        for day, expected in [(1, "Citrine"), (4, "Green Aventurine"), (8, "Pyrite")]:
+        for day, expected in [(1, "Green Aventurine"), (4, "Green Aventurine"), (8, "Pyrite")]:
             result = recommend("Wealth", date(2000, 1, day))
             self.assertEqual(result["primary"]["name"], expected)
             stones = [result["primary"], *result["alternatives"], result["companion"]]
             self.assertEqual(len({s["name"] for s in stones}), len(stones))
         self.assertNotIn("product", recommend("Wealth", date(2000, 1, 8))["primary"])
+
+    def test_reading_depends_on_order_and_not_shopping_preferences(self):
+        texts = [row["personality"] for row in READINGS.values()]
+        self.assertEqual(len(set(texts)), 144)
+        self.assertTrue(all(text.strip() for text in texts))
+        self.assertNotEqual(READINGS["1,7"]["personality"], READINGS["7,1"]["personality"])
+        birth = date(2000, 2, 29)
+        love = recommend("Love", birth)
+        growth = recommend("Growth", birth, "Peridot")
+        self.assertEqual(love["profile"]["personality"], READINGS["11,6"]["personality"])
+        self.assertEqual(love["profile"], growth["profile"])
+        self.assertNotEqual(love["question"], growth["question"])
+        self.assertIsNone(recommend("Health")["question"])
+        for guide in INTENTIONS.values():
+            self.assertEqual(set(guide["by_destiny"]), set(NUMBERS))
+            self.assertEqual(set(guide["by_destiny"].values()), set(guide["choices"]))
+            self.assertEqual(set(guide["questions"]), set(NUMBERS))
+            self.assertEqual(set(guide["context"]), set(guide["choices"]))
+
+    def test_preference_then_overlap_then_theme(self):
+        # Three equal hits on this date. Destiny 4 breaks the tie for Abundance.
+        birth = date(2000, 1, 1)
+        tie = recommend("Wealth", birth)
+        self.assertEqual(tie["basis"], "theme")
+        self.assertEqual(len(tie["tied"]), 3)
+        self.assertEqual(tie["primary"]["name"], "Green Aventurine")
+        missing = recommend("Love", birth)
+        self.assertEqual(missing["basis"], "theme")
+        self.assertEqual(missing["primary"]["reasons"], [])
+        self.assertEqual(missing["primary"]["name"], "Rhodonite")
+        self.assertEqual(recommend("Love")["basis"], "intention")
+        direct = recommend("Wealth", date(2000, 1, 8))
+        self.assertEqual(direct["basis"], "overlap")
+        self.assertEqual(direct["primary"]["name"], "Pyrite")
+        explicit = recommend("Wealth", date(2000, 1, 8), "Citrine")
+        self.assertEqual(explicit["basis"], "focus")
+        self.assertEqual(explicit["primary"]["name"], "Citrine")
 
     def test_repeated_lists_count_once(self):
         for birth in [date(2000, 3, 7), date(2000, 7, 1), date(1990, 1, 2)]:
@@ -61,11 +98,15 @@ class FinderTests(unittest.TestCase):
         for key in INTENTIONS:
             page = self.client.post("/", data={"intention": key}, follow_redirects=True)
             self.assertEqual(page.status_code, 200)
-            self.assertNotIn(b"Your birth reading", page.data)
+            self.assertNotIn(b'class="personality"', page.data)
+            self.assertNotIn(b'class="reflection"', page.data)
         body = {"intention": "Love", "name": "<b>Anya</b>", "dob": "2000-02-29"}
         page = self.client.post("/", data=body, follow_redirects=True)
         self.assertEqual(page.status_code, 200)
         self.assertIn(b"Pisces", page.data)
+        self.assertIn(READINGS["11,6"]["personality"].encode(), page.data)
+        self.assertIn(INTENTIONS["Love"]["questions"]["11"].encode(), page.data)
+        self.assertLess(page.data.index(b'class="personality"'), page.data.index(b'class="product"'))
         self.assertNotIn(b"<b>Anya", page.data)
         self.assertIn(b"&lt;b&gt;Anya", page.data)
         self.assertTrue(page.cache_control.no_store)
