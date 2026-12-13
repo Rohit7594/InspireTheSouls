@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 from datetime import date, timedelta
 from itertools import product
@@ -93,6 +94,26 @@ class ReadingTests(unittest.TestCase):
 class FinderTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
+
+    def test_crystal_artwork(self):
+        folder = Path(app.static_folder) / "crystals"
+        for name in STONES:
+            filename = name.lower().replace("'", "").replace(" ", "-") + ".webp"
+            with self.subTest(stone=name):
+                for path in (folder / filename, folder / "thumbs" / filename):
+                    self.assertTrue(path.is_file(), path)
+                    self.assertEqual(path.read_bytes()[8:12], b"WEBP")
+
+    def test_result_uses_the_matched_stone_image(self):
+        for intention, guide in INTENTIONS.items():
+            for name in guide["choices"]:
+                with self.subTest(stone=name, intention=intention):
+                    page = self.client.post("/", data={
+                        "intention": intention, "focus": name, "dob": "2000-02-29",
+                    }, follow_redirects=True)
+                    filename = name.lower().replace("'", "").replace(" ", "-") + ".webp"
+                    self.assertIn(f'src="/static/crystals/{filename}"', page.text)
+                    self.assertIn('src="/static/crystals/thumbs/', page.text)
 
     def test_anonymous_and_personalised(self):
         for key in INTENTIONS:

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "gem.html" import gem %}
 {% block title %}{% if result %}{{ result.primary.name }} · {% endif %}Crystal Finder{% endblock %}
 {% macro arrow() %}
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
@@ -30,7 +31,7 @@
             <label class="choice">
               <input type="radio" name="intention" value="{{ key }}" required
                      {% if key == values.intention %}checked{% endif %} {{ invalid('intention') }}>
-              <span class="gem gem-{{ loop.index0 }}" aria-hidden="true"></span>
+              {{ gem(item.choices|first) }}
               {{ item.label }}
             </label>
           {% endfor %}

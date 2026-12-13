@@ -65,13 +65,8 @@ legend { font-size:clamp(36px,3.2vw,50px); }
   content:"✓"; position:absolute; right:7px; top:7px; font:bold 12px/19px DM,sans-serif;
   width:19px; border-radius:50%; color:var(--button-text); background:var(--action); text-align:center;
 }
-.gem {
-  width:clamp(54px,8svh,78px); aspect-ratio:1; margin-bottom:5px; pointer-events:none;
-  background:url(crystals.webp) 0 0 / 300% 200% no-repeat; mix-blend-mode:multiply; transition:transform .25s;
-}
-[data-theme=dark] .gem { background-image:url(crystals-dark.webp); mix-blend-mode:normal; }
-.gem-1 {background-position:50% 0} .gem-2 {background-position:100% 0}
-.gem-3 {background-position:0 100%} .gem-4 {background-position:50% 100%} .gem-5 {background-position:100% 100%}
+.gem { display:block; height:auto; aspect-ratio:1; object-fit:contain; pointer-events:none; }
+.choice .gem { width:clamp(54px,8svh,78px); margin-bottom:5px; transition:transform .25s; }
 #focus-field,.personal { margin-top:20px; }
 .personal { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
 .personal > * { min-width:0; }
@@ -117,13 +112,13 @@ details p { margin-bottom:14px; color:var(--quiet); }
 }
 .orbit::before,.orbit::after { content:"✦"; position:absolute; color:var(--gold); top:7%; right:11%; font-size:32px; line-height:1; }
 .orbit::after { top:auto; right:auto; bottom:9%; left:10%; font-size:23px; }
-.jewel,.orbit .gem { filter:drop-shadow(2px 12px 12px #51204122); animation:arrive .55s ease-out; }
-.orbit .gem { width:76%; margin:0; background-image:url(crystals-dark.webp); mix-blend-mode:normal; }
-.jewel { width:55%; height:auto; stroke:none; }
-.mineral-selenite{color:#eadfcd}.mineral-pyrite{color:#ad8e40}
-.mineral-rhodonite{color:#b9496b}.mineral-pink-tourmaline{color:#e664a1}
-.mineral-obsidian{color:#332c38}.mineral-smoky-quartz{color:#866d68}
-.mineral-carnelian{color:#d65120}.mineral-peridot{color:#95b445}.mineral-lapis-lazuli{color:#2852b2}.mineral-fluorite{color:#60beb0}
+.orbit .gem { width:80%; filter:drop-shadow(2px 12px 12px #51204122); animation:arrive .55s ease-out; }
+.stone-label { display:flex; align-items:center; gap:12px; }
+.stone-label .gem { width:46px; flex:none; }
+summary .stone-label { padding-block:9px; }
+.birth-stones { margin-bottom:18px; font-size:15px; }
+.birth-stones ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr)); gap:8px; margin-top:6px; }
+.birth-stones .gem { width:38px; }
 .stone-caption { margin-top:42px; }
 .stone-caption .eyebrow { justify-content:center; }
 .stone-caption .eyebrow::before { display:none; }
@@ -192,7 +187,7 @@ details p { margin-bottom:14px; color:var(--quiet); }
   .intro { font-size:14px; margin:4px 0 15px; }
   .choices { gap:9px; }
   .choice { padding:8px 2px; font-size:14px; }
-  .gem { width:clamp(42px,13vw,60px); margin-bottom:2px; }
+  .choice .gem { width:clamp(42px,13vw,60px); margin-bottom:2px; }
   .personal { gap:10px; }
   #focus-field,.personal { margin-top:15px; }
   .personal input,select { padding:0 9px; height:46px; }

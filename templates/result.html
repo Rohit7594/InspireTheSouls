@@ -13,7 +13,7 @@
 {% endmacro %}
 {% macro more(item) %}
   <details>
-    <summary>{{ item.name }}</summary>
+    <summary><span class="stone-label">{{ gem(item.name) }}{{ item.name }}</span></summary>
     <p>We associate {{ item.name }} with {{ item.meaning }}.</p>
     {% if item.reasons %}<p>Also in your reading — {{ item.reasons|join(', ') }}.</p>{% endif %}
     {{ associations(item) }}
@@ -21,17 +21,10 @@
     {{ shop(item) }}
   </details>
 {% endmacro %}
-{% set photos = {'Rose Quartz': 0, 'Amethyst': 1, 'Citrine': 2, "Tiger's Eye": 3, 'Green Aventurine': 4, 'Clear Quartz': 5} %}
 <article id="reading">
   <div class="reveal">
     <div class="stone-art">
-      <div class="orbit" aria-hidden="true">
-        {% if stone.name in photos %}
-          <span class="gem gem-{{ photos[stone.name] }}"></span>
-        {% else %}
-          {% include "gem.html" %}
-        {% endif %}
-      </div>
+      <div class="orbit">{{ gem(stone.name, primary=true) }}</div>
       <div class="stone-caption">
         <p class="eyebrow">Your crystal for {{ result.intention|lower }}</p>
         <h1>{{ stone.name }}</h1>
@@ -102,7 +95,14 @@
           <summary>Which stones match my numbers?</summary>
           <p>Each list counts once. When two lists contain exactly the same stones, we combine them.</p>
           {% for label, names in profile.groups.items() %}
-            <p><strong>{{ label }}</strong><br>{{ names|join(' and ') }}</p>
+            <div class="birth-stones">
+              <strong>{{ label }}</strong>
+              <ul>
+                {% for name in names %}
+                  <li class="stone-label">{{ gem(name) }}{{ name }}</li>
+                {% endfor %}
+              </ul>
+            </div>
           {% endfor %}
         </details>
       {% endif %}
