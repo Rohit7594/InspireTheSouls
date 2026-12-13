@@ -19,6 +19,9 @@
       </div>
     </div>
     <form method="post" action="{{ url_for('index') }}" autocomplete="off">
+      {% if request.args.get('expired') == '1' %}
+        <p class="error" role="status">This reading has expired or is unavailable in this browser. Allow cookies and choose an intention to start again.</p>
+      {% endif %}
       <fieldset>
         <legend>Choose your intention</legend>
         <p class="intro">What would you like more of in your life right now?</p>
@@ -63,12 +66,13 @@
       <button class="cta" type="submit">Find my crystal {{ arrow() }}</button>
       <p class="privacy">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
-        We don’t save your name or birthday.
+        An encrypted cookie keeps your reading here for one hour.
       </p>
       <details class="method">
         <summary>How we choose your crystal</summary>
         <p>Your intention gives us three stones to consider. A more specific answer picks the one that fits that moment. Your name only personalises the greeting.</p>
         <p>With a birth date, we look for stones that also appear in your zodiac and number lists. More overlaps rank higher. Ties follow our original order. Whether we sell a bracelet has no effect on your match.</p>
+        <p>To let you return from the shop, your browser keeps your answers, including any name and birthday you enter, in an encrypted cookie for one hour. We don’t add them to a customer profile.</p>
         <p>These associations are symbolic. Use the reading for personal reflection. It can’t predict health, relationships or financial outcomes.</p>
       </details>
     </form>

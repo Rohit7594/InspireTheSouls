@@ -25,6 +25,16 @@ Open [the local Finder](http://127.0.0.1:8193/). For deployment use the Gunicorn
 
 ## Privacy and testing
 
-The form submits to Flask by POST. The name and birth date are optional. The app uses them to render the response and does not write them to a database, cookies or application logs. HTML responses specify no-store. The browser stores the theme choice locally. Keep request body logging off in hosting tools.
+A successful POST returns a 303 redirect to a GET at a random reading URL. Back and refresh can reload this page without repeating the POST. Answers, including any optional name and birthday, are encrypted in a separate HttpOnly cookie scoped to each reading path for one hour. The URL contains no answers. Missing, expired or invalid cookies return the visitor to the form. HTML responses specify no-store. Only the theme preference goes into local storage. Keep request body and cookie logging off in hosting tools.
+
+For multiple instances or to preserve readings through restarts, configure the same private FINDER_KEY environment variable on each instance. Generate it once with the command below and keep it out of source control.
+
+```sh
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+```
+
+Without FINDER_KEY, the app creates a temporary key at startup. The Procfile preloads the app so workers under one Gunicorn master share it. Restarting that master invalidates existing readings.
+
+For a navigation check, submit a reading, open a matching bracelet, use Back, and reload. Both actions should return the original result via GET. Repeat with another reading in a second tab.
 
 For a manual check, choose Abundance with 8 January 2000 and leave the focus open. Pyrite should appear first. Change the focus to “Taking a new opportunity” and Green Aventurine should take first place. Change the intention, verify the old focus clears, then try a reading without personal details.

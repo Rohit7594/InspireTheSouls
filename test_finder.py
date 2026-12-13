@@ -1,8 +1,9 @@
 import unittest
+from unittest.mock import patch
 from datetime import date, timedelta
 from itertools import product
 
-from app import app
+from app import READING_TTL, app
 from utils.helpers import calculate_destiny_number, calculate_root_number, get_zodiac_sign
 from utils.recommendations import (
     INTENTIONS, NUMBERS, PAIRS, SIGNS, STONES, birth_profile, recommend,
@@ -58,17 +59,60 @@ class FinderTests(unittest.TestCase):
 
     def test_anonymous_and_personalised(self):
         for key in INTENTIONS:
-            page = self.client.post("/", data={"intention": key})
+            page = self.client.post("/", data={"intention": key}, follow_redirects=True)
             self.assertEqual(page.status_code, 200)
             self.assertNotIn(b"Your birth reading", page.data)
         body = {"intention": "Love", "name": "<b>Anya</b>", "dob": "2000-02-29"}
-        page = self.client.post("/", data=body)
+        page = self.client.post("/", data=body, follow_redirects=True)
         self.assertEqual(page.status_code, 200)
         self.assertIn(b"Pisces", page.data)
         self.assertNotIn(b"<b>Anya", page.data)
         self.assertIn(b"&lt;b&gt;Anya", page.data)
         self.assertTrue(page.cache_control.no_store)
         self.assertNotIn("Set-Cookie", page.headers)
+
+    def test_back_and_reload_use_get_only(self):
+        answers = {"intention": "Love", "name": "Anya", "dob": "2000-02-29",
+                   "focus": "Rose Quartz"}
+        response = self.client.post("/", data=answers, base_url="https://localhost")
+        self.assertEqual(response.status_code, 303)
+        path = response.location
+        self.assertRegex(path, r"^/reading/[A-Za-z0-9_-]+$")
+        cookie = response.headers["Set-Cookie"]
+        for flag in ("Secure", "HttpOnly", "SameSite=Lax", f"Path={path}", f"Max-Age={READING_TTL}"):
+            self.assertIn(flag, cookie)
+        for private in answers.values():
+            self.assertNotIn(private, cookie)
+        original = self.client.get(path, base_url="https://localhost")
+        self.assertEqual(original.status_code, 200)
+        self.assertIn(b"Anya", original.data)
+        self.assertIn(b"Pisces", original.data)
+        self.assertIn(b"View the Rose Quartz bracelet", original.data)
+        self.assertEqual(self.client.get(path, base_url="https://localhost").data, original.data)
+        self.assertIsNone(self.client.get("/").request.cookies.get("finder_reading"))
+
+    def test_readings_are_independent(self):
+        first = self.client.post("/", data={"intention": "Love"}).location
+        second = self.client.post("/", data={"intention": "Health"}).location
+        self.assertNotEqual(first, second)
+        self.assertIn(b"<h1>Amethyst</h1>", self.client.get(second).data)
+        self.assertIn(b"<h1>Rose Quartz</h1>", self.client.get(first).data)
+        self.assertNotIn(b'id="reading"', self.client.get("/").data)
+
+    def test_stale_private_or_invalid_readings_return_to_form(self):
+        path = self.client.post("/", data={"intention": "Love", "name": "Anya"}).location
+        def check_fallback(client):
+            page = client.get(path, follow_redirects=True)
+            self.assertEqual(page.status_code, 200)
+            self.assertIn(b"reading has expired", page.data)
+            self.assertNotIn(b"Anya", page.data)
+            self.assertNotIn(b'id="reading"', page.data)
+
+        check_fallback(app.test_client())
+        with patch("cryptography.fernet.time.time", return_value=4102444800):
+            check_fallback(self.client)
+        self.client.set_cookie("finder_reading", "invalid", path=path)
+        check_fallback(self.client)
 
     def test_validation(self):
         for data in ({}, {"intention": "Other"}, {"name": "a" * 41},
