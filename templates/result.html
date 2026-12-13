@@ -1,0 +1,104 @@
+{% set stone = result.primary %}
+{% set profile = result.profile %}
+{% macro shop(item) %}
+  {% if item.product %}
+    <a class="product" href="{{ config.SHOP_URL }}{{ item.product }}">View the {{ item.name }} bracelet {{ arrow() }}</a>
+  {% endif %}
+{% endmacro %}
+{% macro associations(item) %}
+  <p class="associations">
+    <strong>Element</strong> {{ item.element if item.element is string else item.element|join(' & ') }}
+    <span>·</span> <strong>Chakra</strong> {{ item.chakra|join(' & ') }}
+  </p>
+{% endmacro %}
+{% macro more(item) %}
+  <details>
+    <summary>{{ item.name }}</summary>
+    <p>We associate {{ item.name }} with {{ item.meaning }}.</p>
+    {% if item.reasons %}<p>Also in your reading — {{ item.reasons|join(', ') }}.</p>{% endif %}
+    {{ associations(item) }}
+    <p>{{ item.practice }}</p>
+    {{ shop(item) }}
+  </details>
+{% endmacro %}
+<article id="reading">
+  <div class="reveal">
+    <div class="stone-art" aria-hidden="true">
+      <div class="orbit">
+        <svg class="jewel mineral-{{ stone.name|lower|replace(' ', '-')|replace("'", '') }}" viewBox="0 0 160 186">
+          <defs>
+            <linearGradient id="body" x2=".85" y2="1">
+              <stop stop-color="white"/><stop offset=".37" stop-color="currentColor"/>
+              <stop offset="1" stop-color="#230f33"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#body)" d="M80 3 139 39 153 112 108 173 56 183 7 123 19 48Z"/>
+          <g stroke="#fff" stroke-opacity=".42" stroke-width=".65">
+            <path fill="currentColor" opacity=".65" d="m80 3 14 37 45-1-31 134-52 10L7 123l12-75 75-8"/>
+            <path fill="#fff" opacity=".48" d="m80 3 14 37-75 8 30 22 45-30 45-1Z"/>
+            <path fill="#fff" opacity=".3" d="m7 123 42-53-30-22Zm87-83 15 48 30-49Z"/>
+            <path fill="#210c32" opacity=".32" d="m7 123 57 4-8 56Zm102-35 44 24-45 61Z"/>
+            <path fill="#fff" opacity=".22" d="m49 70 60 18-45 39Zm15 57 44 46-52 10Z"/>
+            <path fill="none" d="m49 70 45-30 15 48-45 39L7 123m57 4 89-15-44-24-1 85"/>
+          </g>
+          <path fill="white" d="m51 40 2 15 13 2-13 2-2 15-2-15-13-2 13-2Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="match">
+      <p class="eyebrow">{% if values.name %}{{ values.name }}, your{% else %}Your{% endif %} crystal for {{ result.intention|lower }}</p>
+      <h1>{{ stone.name }}</h1>
+      <p class="meaning">A symbol of {{ stone.meaning }}.</p>
+      {% if result.focus %}
+        <p>You chose “{{ result.focus }}”. That’s what led us to {{ stone.name }}.</p>
+      {% elif not stone.reasons %}
+        <p>{{ stone.name }} is our first pick for {{ result.intention|lower }}{% if profile %}. Your birthday points to other stones, so we’ve kept your intention first{% endif %}.</p>
+      {% endif %}
+      {% if stone.reasons %}
+        <p>Your birth reading also points to {{ stone.name }} through <strong>{{ stone.reasons|join(', ') }}</strong>.</p>
+      {% endif %}
+      {{ associations(stone) }}
+      <div class="practice"><h2>Something to try</h2><p>{{ stone.practice }}</p></div>
+      {{ shop(stone) }}
+      <a id="edit" href="{{ url_for('index') }}">Change answers</a>
+    </div>
+  </div>
+  <div class="breakdown">
+    {% if profile %}
+      <section>
+        <h2>Your birth reading</h2>
+        <dl>
+          <div><dt>Sun sign</dt><dd>{{ profile.sign }}</dd></div>
+          <div><dt>Root</dt><dd>{{ profile.root }}</dd></div>
+          <div><dt>Destiny</dt><dd>{{ profile.destiny }}</dd></div>
+        </dl>
+        <p>Our guide links your root number with {{ profile.themes[0] }}{% if profile.root != profile.destiny %} and your destiny number with {{ profile.themes[1] }}{% else %}. Your destiny number shares that theme{% endif %}.</p>
+        {% if result.companion %}
+          <p class="companion">A separate pick from your birth reading</p>
+          {{ more(result.companion) }}
+        {% endif %}
+        <details>
+          <summary>How we read your birthday</summary>
+          <p>We use a fixed Western zodiac calendar. A sign near a changeover can differ from a birth chart that uses your exact time and place.</p>
+          <p>For your root number, we start with the day of the month. For destiny, we add every digit in your full birth date. We keep adding digits until we reach a single digit, 11, 22 or 33.</p>
+          <p><strong>Root</strong> · {{ profile.day_path|join(' → ') }}<br>
+             <strong>Destiny</strong> · {{ profile.full_path|join(' → ') }}</p>
+          <p>Each list below contributes one match per stone. When more than one part of your reading has the same stones, we show them together and count that list once.</p>
+          {% for label, names in profile.groups.items() %}
+            <p><strong>{{ label }}</strong> · {{ names|join(', ') }}</p>
+          {% endfor %}
+        </details>
+      </section>
+    {% endif %}
+    <section>
+      <h2>More stones for {{ result.intention|lower }}</h2>
+      {% for item in result.alternatives %}{{ more(item) }}{% endfor %}
+      <details>
+        <summary>Why this order?</summary>
+        <p>We start with three stones for {{ result.intention|lower }}. A specific focus takes first place. We then count how many of your birth lists include each stone. When counts are equal, we keep our original order.</p>
+        <p>Product availability never affects the order. The meanings here are symbolic, and they don’t predict outcomes.</p>
+      </details>
+      <a class="restart" href="{{ url_for('index') }}">Start a new reading {{ arrow() }}</a>
+    </section>
+  </div>
+</article>

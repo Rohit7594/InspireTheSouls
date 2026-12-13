@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Crystal Finder{% endblock %}
+{% block main %}
+  <section class="error-page">
+    <p class="eyebrow">Crystal Finder · {{ code }}</p>
+    {% if code == 404 %}<h1>This page doesn’t exist.</h1>
+    {% elif code == 413 %}<h1>That entry was too long.</h1>
+    {% else %}<h1>We couldn’t load your reading.</h1><p>Please try again in a moment.</p>{% endif %}
+    <a class="cta" href="{{ url_for('index') }}">Return to the Crystal Finder</a>
+  </section>
+{% endblock %}

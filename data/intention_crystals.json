@@ -1,5 +1,50 @@
 {
-  "Health": ["Amethyst", "Clear Quartz", "Selenite"],
-  "Wealth": ["Citrine", "Pyrite", "Green Aventurine"],
-  "Love": ["Rose Quartz", "Rhodonite", "Pink Tourmaline"]
-} 
+  "Love": {
+    "label": "Love",
+    "choices": {
+      "Rose Quartz": "Being kinder to myself",
+      "Rhodonite": "Making up after a disagreement",
+      "Pink Tourmaline": "Letting someone get close"
+    }
+  },
+  "Health": {
+    "label": "Calm",
+    "choices": {
+      "Amethyst": "Slowing down after a busy day",
+      "Clear Quartz": "Making space to think",
+      "Selenite": "Creating a quiet morning ritual"
+    }
+  },
+  "Wealth": {
+    "label": "Abundance",
+    "choices": {
+      "Citrine": "Celebrating what I’ve earned",
+      "Pyrite": "Asking for what my work is worth",
+      "Green Aventurine": "Taking a new opportunity"
+    }
+  },
+  "Protection": {
+    "label": "Protection",
+    "choices": {
+      "Tiger's Eye": "Speaking up for myself",
+      "Obsidian": "Setting clearer boundaries",
+      "Smoky Quartz": "Leaving work worries at work"
+    }
+  },
+  "Growth": {
+    "label": "Growth",
+    "choices": {
+      "Green Aventurine": "Making a fresh start",
+      "Carnelian": "Getting a project moving",
+      "Peridot": "Letting go of an old habit"
+    }
+  },
+  "Clarity": {
+    "label": "Clarity",
+    "choices": {
+      "Clear Quartz": "Choosing one priority",
+      "Lapis Lazuli": "Finding the words to say it",
+      "Fluorite": "Sorting through my options"
+    }
+  }
+}

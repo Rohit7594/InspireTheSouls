@@ -1,97 +1,30 @@
-# InspireTheSouls - Crystal Recommender
+# Inspire The Souls · Crystal Finder
 
-A web application that provides personalized crystal recommendations based on birth energy and intentions.
+The Finder is a Flask app maintained separately from the storefront. It offers a symbolic jewellery guide based on the visitor’s preferences. It makes no medical or financial predictions.
 
-## Features
+## Local development
 
-- Personalized crystal recommendations based on:
-  - Birth date (Zodiac sign)
-  - Numerology (Root and Destiny numbers)
-  - Personal intentions
-- Detailed crystal information including:
-  - Healing properties
-  - Elemental associations
-  - Chakra connections
-  - Usage instructions
-- Responsive design for all devices
-- Secure and production-ready
+Use Python 3.11 or newer. Create and activate a virtual environment, then run the following commands from the repository root.
 
-## Setup
-
-1. Clone the repository:
-```bash
-git clone https://github.com/Rohit7594/InspireTheSouls
-cd InspireTheSouls
+```sh
+python -m pip install -r requirements.txt
+python -B -m unittest -v
+python -B -m flask --app app run --port 8193
 ```
 
-2. Create and activate a virtual environment:
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: .\venv\Scripts\activate
-```
+Open [the local Finder](http://127.0.0.1:8193/). For deployment use the Gunicorn command in the Procfile. Set SHOP_URL to change the shop destination, which defaults to https://inspirethesouls.com/. Storefront links point to the hosted Finder at https://inspirethesouls.onrender.com/.
 
-3. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
+## How the reading is made
 
-4. Run the application:
-```bash
-python app.py
-```
+1. The selected intention limits the shortlist to three stones in data/intention_crystals.json. The key Health appears as Calm, and Wealth appears as Abundance to preserve existing form submissions.
+2. Choosing a specific focus puts the corresponding stone first. Leaving the focus open lets the birth reading determine the order, with the editorial order as a tiebreaker.
+3. A birthday adds a fixed Western sun-sign lookup, the reduced day of the month (root), the reduced sum of the date digits (destiny), and a combined root/destiny lookup. The calendar is approximate near sign changes.
+4. Reduction keeps 11, 22 and 33 at any step. The standalone associations for these numbers come from the matching double-number rows in the original personality mapping. Only crystal lists are read from that file.
+5. Each distinct birth list contributes one point per included stone. Identical lists are merged. The highest-ranked stone outside the shortlist is shown separately, with profile lookup order breaking ties.
+6. First names only affect the greeting. Shop inventory has no effect on ranking. To link a bracelet, set the relative product path on its stone in data/crystal_details.json. Restart the app after editing the data.
 
-The application will be available at `http://localhost:5000`
+## Privacy and testing
 
-## Deployment
+The form submits to Flask by POST. The name and birth date are optional. The app uses them to render the response and does not write them to a database, cookies or application logs. HTML responses specify no-store. The browser stores the theme choice locally. Keep request body logging off in hosting tools.
 
-The application is ready for deployment on platforms like Heroku, PythonAnywhere, or any WSGI-compatible hosting service.
-
-### Environment Variables
-
-- `FLASK_ENV`: Set to 'development' for development mode
-- `PORT`: Port number for the application (default: 5000)
-
-### Production Considerations
-
-- The application uses Gunicorn as the WSGI server
-- Security headers are configured for production use
-- Error pages are implemented for common HTTP errors
-- Content Security Policy is configured for secure resource loading
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Project Structure
-
-```
-crystal_recommender/
-├── app.py              # Main Flask application
-├── templates/
-│   └── index.html     # HTML template
-├── static/
-│   └── styles.css     # CSS styles
-├── data/
-│   ├── zodiac_crystals.json
-│   └── numerology_crystals.json
-├── utils/
-│   └── helpers.py     # Helper functions
-├── requirements.txt
-└── README.md
-```
-
-## Future Enhancements
-
-- Add user intentions/goals for more personalized recommendations
-- Implement user accounts and save recommendations
-- Add crystal descriptions and images
-- Create an API for integration with other platforms
-- Enhance mobile responsiveness 
+For a manual check, choose Abundance with 8 January 2000 and leave the focus open. Pyrite should appear first. Change the focus to “Taking a new opportunity” and Green Aventurine should take first place. Change the intention, verify the old focus clears, then try a reading without personal details.
